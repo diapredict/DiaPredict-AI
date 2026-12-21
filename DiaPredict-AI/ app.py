@@ -2,6 +2,7 @@
 import streamlit as st
 import pandas as pd
 import joblib
+import os
 
 # Page Configuration
 st.set_page_config(
@@ -11,8 +12,18 @@ st.set_page_config(
 )
 
 # Load Trained Model
-saved = joblib.load("diapredict_model.joblib")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_PATH = os.path.join(BASE_DIR, "diapredict_model.joblib")
+
+if not os.path.exists(MODEL_PATH):
+    st.error("Model file not found!")
+    st.write("Looking in:", BASE_DIR)
+    st.write("Files available:", os.listdir(BASE_DIR))
+    st.stop()
+
+saved = joblib.load(MODEL_PATH)
 model = saved["model"]
+
 
 # Custom Styling
 st.markdown("""
@@ -204,4 +215,3 @@ st.markdown(
     """,
     unsafe_allow_html=True
 )
-
