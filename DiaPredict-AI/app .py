@@ -9,7 +9,6 @@ st.set_page_config(
     page_icon="🩺",
     layout="centered"
 )
-
 # Load Trained Model
 saved = joblib.load("diapredict_model.joblib")
 model = saved["model"]
